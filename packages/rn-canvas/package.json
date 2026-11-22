@@ -1,0 +1,73 @@
+{
+  "name": "rn-canvas",
+  "version": "0.8.25-local",
+  "description": "Éditeur visuel aller-retour pour React Native : vos écrans sur un canevas, vos modifications écrites dans votre code.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "rn-canvas": "./bin/rn-canvas.js"
+  },
+  "exports": {
+    "./babel": "./babel.cjs",
+    "./metro": "./metro.cjs",
+    "./shims/*": "./shims/*",
+    "./runtime": "./src/runtime/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "babel.cjs",
+    "metro.cjs",
+    "shims",
+    "runtime",
+    "src/runtime",
+    "src/shared",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "dev:editor": "node build.mjs --watch",
+    "prepare": "node build.mjs",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm test && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.28.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-syntax-typescript": "^7.29.7",
+    "@types/node": "^22.20.0",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "esbuild": "^0.25.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "~5.9.2"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.72",
+    "react-native-web": ">=0.19"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "visual-editor",
+    "design-tool",
+    "figma",
+    "codemod",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/J-Ben/InvoicAssistant.git",
+    "directory": "packages/rn-canvas"
+  }
+}
